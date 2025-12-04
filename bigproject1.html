@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>CodeDemon</title>
+<style>
+  body {font-family: Arial, sans-serif; background: #0f0f0f; color:#e5e7eb; margin:0;}
+  header {background:#111827; padding:15px; text-align:center; color:#38bdf8; font-size:1.5rem; font-weight:bold;}
+  .module-content {display:none; padding:20px; animation: fadeIn 0.4s;}
+  .module-content.active {display:block;}
+  @keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+  .card {background:#0b1324; border:1px solid #1f2937; border-radius:10px; padding:16px; margin:10px 0;}
+  .nav-btn {background:#22c55e; color:#fff; border:none; padding:8px 14px; border-radius:6px; cursor:pointer; margin:5px;}
+  .nav-btn:hover {background:#16a34a;}
+  .progress {background:#1f2937; margin:20px; padding:10px; border-radius:8px;}
+  .progress-bar {height:20px; background:#38bdf8; border-radius:6px; width:0%;}
+  .progress-text {margin-top:6px; font-size:0.9rem;}
+#home {
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 900px;
+  margin: auto;
+}
+
+#home h2 {
+  color: #38bdf8;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.intro, .closing {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.feature-card {
+  background: #0b1324;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+}
+
+.cta-btn {
+  background:#22c55e; color:#fff; border:none; padding:12px 24px;
+  border-radius:8px; font-size:1rem; cursor:pointer; transition:0.3s;
+}
+.cta-btn:hover {background:#16a34a;}
+
+}
+header {
+  background:#111827; padding:15px; text-align:center; color:#38bdf8;
+  font-size:1.5rem; font-weight:bold; position:relative;
+}
+.header-right {
+  position:absolute; top:10px; right:20px;
+}
+.profile-btn, .theme-toggle {
+  background:#1f2937; color:#e5e7eb; border:none; padding:6px 12px;
+  border-radius:6px; cursor:pointer; margin-left:10px;
+}
+.profile-btn:hover, .theme-toggle:hover {background:#374151;}
+
+.card {
+  background: #1a1a1a;       /* тёмно-серый фон */
+  border: 1px solid #333;    /* граница */
+  border-radius: 10px;
+  padding: 16px;
+  margin: 10px 0;
+  color: #ffffff;            /* белый текст внутри */
+
+
+</style>
+</head>
+<body>
+
+<header>CodeDemon — Научись кодировать с нами!
+<div class="header-right">
+    <button onclick="showSection('profile')" class="profile-btn">👤 Личный кабинет</button>                      >
+  </div>
+</header>
+<!-- Панель навигации -->
+<nav class="top-icons">
+  <button onclick="showSection('home')" class="icon">Главная</button>
+  <button onclick="showSection('python')" class="icon">Python</button>
+  <button onclick="showSection('htmlcss')" class="icon">HTML & CSS</button>
+  <button onclick="showSection('cpp')" class="icon">C++</button>
+  <button onclick="showSection('ch')" class="icon">C#</button>
+  <button onclick="showSection('javascript')" class="icon">JavaScript</button>
+  <button onclick="showSection('php')" class="icon">PHP</button>
+  <button onclick="showSection('excel')" class="icon">Excel</button>
+  <button onclick="showSection('sql')" class="icon">SQL</button>
+  <button onclick="showSection('faq')" class="icon">FAQ</button>
+</nav>
+ 
+<!-- Секции -->
+<div id="home" class="section active">
+  <h2>Главная</h2>
+  <h2>Добро пожаловать в CodeDemon</h2>
+  <p class="intro">
+    CodeDemon — это образовательная платформа, где программирование становится доступным, понятным и увлекательным.
+    Мы начинаем с простого и ведём к сложному, чтобы каждый шаг был уверенным.
+  </p>
+
+  <section class="features">
+  <div class="feature-card">
+    <h3>🚀 Пошаговое обучение</h3>
+    <p>От простого к сложному — понятные модули с логичной прогрессией.</p>
+  </div>
+  <div class="feature-card">
+    <h3>💡 Практика важнее теории</h3>
+    <p>Каждый модуль включает задания и разборы реальных примеров.</p>
+  </div>
+  <div class="feature-card">
+    <h3>📈 Прогресс и мотивация</h3>
+    <p>Прогресс‑бар и чекпоинты поддерживают темп и вовлечённость.</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>🌍 Возможности Python</h3>
+    <p>Веб, анализ данных, ML — ты выбираешь направление.</p>
+  </div>
+  <div class="feature-card">
+    <h3>🎯 Индивидуальный подход</h3>
+    <p>Темп и сложность подстраиваются под твой уровень.</p>
+  </div>
+  <div class="feature-card">
+    <h3>🤝 Поддержка сообщества</h3>
+    <p>FAQ, форум и наставники помогут не застревать.</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>🧭 Чёткая навигация</h3>
+    <p>Простое меню, быстрый доступ к модулям и материалам.</p>
+  </div>
+  <div class="feature-card">
+    <h3>🔍 Понятные объяснения</h3>
+    <p>Теория без перегруза: коротко, ясно, по делу.</p>
+  </div>
+  <div class="feature-card">
+    <h3>🏆 Прохождение </h3>
+    <p>После прохождение полных курсов вы можете спокойно стать мощным айтишником</p>
+  </div>
+</section>
+
+
+    
+ 
+
+  <p class="closing">
+    CodeDemon — это твой ключ к миру технологий, где знания превращаются в возможности, а возможности — в реальные достижения.
+  </p>
+   <button class="cta-btn" onclick="showSection('python')">🚀 Начать обучение</button>
+</div>
+
+</div>
+
+
+<div id="python" class="section">
+  <h2>Python</h2>
+  <p>Начнём с Python так как это базовый язык для начинающегося</p>
+<div class="progress">
+  <div class="progress-bar" id="progressBar"></div>
+
+</div>
+<!-- Генерация 30 модулей -->
+<div id="modules">
+  <!-- Модуль 1 -->
+  <div id="m1" class="module-content active">
+    <div class="card">
+      <h3>Модуль 1: Знакомство с Python — почему миллионы выбирают этот язык</h3>
+    <p class="lead">Python — один из самых популярных языков программирования в мире в 2025 году.</p>
+    <p>Создан Гвидо ван Россумом в 1991 году. Название взято не от змеи, а от комедийного шоу «Monty Python».</p>
+    
+    <h4>Почему Python так любят:</h4>
+    <ul>
+      <li>Код читается почти как обычный английский текст</li>
+      <li>Огромное сообщество и тысячи готовых библиотек</li>
+      <li>Одним и тем же языком можно делать сайты, анализировать данные, создавать нейросети, автоматизировать рутину</li>
+      <li>Быстрое прототипирование — от идеи до работающего кода за минуты</li>
+    </ul>
+
+    <h4>Где используется Python сегодня:</h4>
+    <ul>
+      <li>Google, Instagram, Dropbox, Netflix, Spotify — всё на Python</li>
+      <li>Наука и анализ данных (Pandas, NumPy)</li>
+      <li>Машинное обучение и ИИ (TensorFlow, PyTorch)</li>
+      <li>Веб-разработка (Django, Flask)</li>
+      <li>Автоматизация и DevOps</li>
+    </ul>
+
+    <pre><code># Традиционное «Hello, World!» — первая программа на любом языке
+print("Hello, World!")
+print("Привет, я начинаю изучать Python в 2025 году!")</code></pre>
+
+       <button class="nav-btn" onclick="nextModule(2)">Следующий →</button>
+
+           </div>
+  </div>
+
+  <!-- Модуль 2 -->
+  <div id="m2" class="module-content">
+    <div class="card">
+      <h3>Модуль 2: Установка Python и первая программа</h3>
+    
+    <h4>Как установить Python (2025 год):</h4>
+    <ol>
+      <li>Перейди на <a href="https://python.org" target="_blank">python.org/downloads</a></li>
+      <li>Скачай последнюю версию (на момент декабря 2025 — Python 3.13+)</li>
+      <li>Обязательно поставь галочку «Add Python to PATH» при установке!</li>
+    </ol>
+
+    <h4>Проверка установки:</h4>
+    <pre><code># Открой терминал (cmd, PowerShell, Terminal) и введи:
+python --version
+# или на Mac/Linux может быть:
+python3 --version
+
+# Должно вывести что-то вроде: Python 3.13.0</code></pre>
+
+    <h4>Два способа запускать код:</h4>
+    <pre><code># 1. Интерактивный режим (REPL) — для экспериментов
+python
+>>> print("Привет напрямую из интерпретатора!")
+>>> 2 + 2
+4
+
+# 2. Через файл .py — основной способ
+# Создай файл hello.py:
+print("Моя первая программа на Python!")
+name = "Алексей"
+print(f"Привет, {name}! Ты крутой!")
+
+# Запуск:
+python hello.py</code></pre>
+
+
+      <button class="nav-btn" onclick="prevModule(1)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(3)">Следующий →</button>
+    </div>
+  </div>
+
+  <!-- Модуль 3 -->
+  <div id="m3" class="module-content">
+    <div class="card">
+      <h3>Модуль 3: Синтаксис Python — отступы важнее всего</h3>
+    
+    <p>В Python <strong>отступы — это часть синтаксиса</strong>. Не просто красота, а обязательное правило.</p>
+    
+    <pre><code># Правильно (4 пробела или табуляция):
+if 10 > 5:
+    print("Это внутри условия")
+    print("И эта строка тоже")
+print("А эта уже снаружи")
+
+# Ошибка IndentationError!
+if 10 > 5:
+print("Так нельзя!")</code></pre>
+
+    <h4>Основные правила:</h4>
+    <ul>
+      <li>Обычно используют 4 пробела на каждый уровень отступа</li>
+      <li>Нельзя смешивать пробелы и табы в одном файле</li>
+      <li>Двоеточие <code>:</code> означает начало блока</li>
+    </ul>
+
+    <pre><code># Пример вложенных блоков
+age = 18
+if age >= 18:
+    print("Добро пожаловать!")
+    if age >= 21:
+        print("Можно всё :)") 
+    else:
+        print("Почти всё...")
+else:
+    print("Подрасти ещё")</code></pre>
+      
+      <button class="nav-btn" onclick="prevModule(2)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(4)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m4" class="module-content">
+    <div class="card">
+      <h3>Модуль 4: Функция print() — как общаться с миром</h3>
+    
+    <pre><code>print("Обычный текст")
+print(42, 3.14, "смешиваем всё")
+print("Первое", "Второе", "Третье", sep=" | ")
+# Вывод: Первое | Второе | Третье
+
+print("Строка с переносом\nВот вторая строка")
+print("Одинарные 'кавычки' внутри двойных")
+print('Двойные "кавычки" внутри одинарных')
+
+# Управление переносом строки
+print("Не переносить", end=" ")
+print("на новую строку")
+# Вывод: Не переносить на новую строку</code></pre>
+
+    <h4>Полезные приёмы:</h4>
+    <pre><code># f-строки (самый современный способ форматирования)
+name = "Мария"
+score = 95
+print(f"Игрок {name} набрал {score} очков!")
+
+# Старый способ (но всё ещё работает)
+print("Игрок %s набрал %d очков!" % (name, score))
+print("Игрок {} набрал {} очков!".format(name, score))</code></pre>
+
+      <button class="nav-btn" onclick="prevModule(3)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(5)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m5" class="module-content">
+    <div class="card">
+      <h3>Модуль 5: Комментарии — твой лучший друг в коде</h3>
+    
+    <pre><code># Однострочный комментарий
+print("Привет")  # Можно и в конце строки
+
+"""
+Многострочный комментарий (на самом деле это строка в тройных кавычках)
+Используется для описания функций, классов, модулей
+"""
+
+'''
+Ещё один способ писать многострочные комментарии
+'''
+
+# Хороший комментарий объясняет «ПОЧЕМУ», а не «ЧТО»
+# Плохо:
+x = x + 1  # прибавляем 1
+
+# Хорошо:
+counter += 1  # переходим к следующему пользователю в списке</code></pre>
+
+      <button class="nav-btn" onclick="prevModule(4)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(6)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m6" class="module-content">
+    <div class="card">
+      <h3>Модуль 6: Переменные и динамическая типизация</h3>
+    
+    <pre><code># Создание переменной — просто присвой значение
+name = "Алексей"
+age = 25
+height = 1.85
+is_student = True
+
+# Тип определяется автоматически
+print(type(name))    # <class 'str'>
+print(type(age))     # <class 'int'>
+print(type(height))  # <class 'float'>
+
+# Можно менять тип «на лету»
+counter = 10
+print(counter)       # 10
+counter = "десять"
+print(counter)       # десять
+
+# Назови переменные понятно!
+price_usd = 99.99
+total_price_rub = price_usd * 97</code></pre>
+
+    <h4>Правила именования:</h4>
+    <ul>
+      <li>Только буквы, цифры и подчёркивание</li>
+      <li>Начинается с буквы или _</li>
+      <li>Чувствительны к регистру: Age ≠ age</li>
+      <li>snake_case — стандарт для Python</li>
+    </ul>
+
+      <button class="nav-btn" onclick="prevModule(5)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(7)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m7" class="module-content">
+    <div class="card">
+      <h3>Модуль 7: Основные встроенные типы данных</h3>
+    
+    <pre><code># Текстовые
+text = "Hello мир!"          # str
+
+# Числовые
+integer = 42                  # int
+float_num = 3.14              # float
+complex_num = 1j + 3          # complex
+
+# Логический
+is_active = True              # bool
+is_deleted = False
+
+# None — отсутствие значения
+result = None
+
+# Последовательности
+my_list = [1, 2, 3, "четыре"]        # list — изменяемый
+my_tuple = (1, 2, 3)                  # tuple — неизменяемый
+my_range = range(5)                   # range
+
+# Отображения
+person = {"name": "Ольга", "age": 28} # dict
+
+# Множества
+unique = {1, 2, 2, 3}                 # set → {1, 2, 3}
+frozen = frozenset([1, 2, 3])         # неизменяемое множество</code></pre>
+
+      <button class="nav-btn" onclick="prevModule(6)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(8)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m8" class="module-content">
+    <div class="card">
+      <h3>Модуль 8: Числа в Python — от простого к сложному</h3>
+    
+    <pre><code>a = 10
+b = 3
+
+print(a + b)   # 13
+print(a - b)   # 7
+print(a * b)   # 30
+print(a / b)   # 3.333... (всегда float)
+print(a // b)  # 3  — целочисленное деление
+print(a % b)   # 1  — остаток от деления
+print(a ** b)  # 1000 — возведение в степень
+
+# Модуль math
+import math
+print(math.pi)              # 3.141592653589793
+print(math.sqrt(16))        # 4.0
+print(math.factorial(5))    # 120
+
+# Большое число? Не проблема!
+big = 2 ** 1000
+print(len(str(big)))        # 302 цифры!</code></pre>
+
+      <button class="nav-btn" onclick="prevModule(7)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(9)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m9" class="module-content">
+    <div class="card">
+      <h3>Модуль 9: Преобразование типов — когда и как</h3>
+    
+    <pre><code>number = "42"
+print(int(number) + 8)      # 50
+print(float("3.14") * 2)    # 6.28
+
+age = 25
+print("Мне " + str(age) + " лет")  # старый способ
+print(f"Мне {age} лет")            # новый и лучший
+
+# Автоматическое преобразование
+print(10 + 5.5)   # 15.5 — int превратился в float
+
+# Полезная функция: проверка перед преобразованием
+text = "123"
+if text.isdigit():
+    print(int(text) ** 2)</code></pre>
+      <button class="nav-btn" onclick="prevModule(8)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(10)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m10" class="module-content">
+    <div class="card">
+      <h3>Модуль 10: Строки в Python — текст на максималках</h3>
+    
+    <pre><code>s = "Привет, мир! Это 2025 год!"
+
+# Индексация (нумерация с 0)
+print(s[0])     # П
+print(s[-1])    # !
+
+# Срезы [начало:конец:шаг]
+print(s[8:12])     # мир
+print(s[:6])       # Привет
+print(s[::2])      # Пивт и!Э 025гд (каждая вторая буква)
+print(s[::-1])     # !дог 5202 отЭ !рим ,тевирП — строка задом наперёд
+
+# Методы строк
+print(s.upper())                    # ВСЁ ВЕРХНИМ РЕГИСТРОМ
+print(s.lower())
+print(s.replace("мир", "Python"))
+print("   hello   ".strip())        # убирает пробелы по краям
+print("яблоко,банан,вишня".split(","))  # → ['яблоко', 'банан', 'вишня']
+
+# Проверка содержимого
+print("2025" in s)         # True
+print(s.startswith("Привет"))  # True
+print(s.endswith("!"))         # True
+
+# f-строки — самый удобный способ форматирования
+name = "Екатерина"
+attempts = 3
+print(f"Игрок {name} использовал {attempts} из 5 попыток.")</code></pre>
+
+      <button class="nav-btn" onclick="prevModule(9)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(11)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m11" class="module-content">
+    <div class="card">
+      <h3>Модуль 11: Логические значения (Boolean) — True и False</h3>
+    <p>В Python всего два логических значения: <code>True</code> и <code>False</code> (с большой буквы!).</p>
+    
+    <pre><code>print(10 > 5)     # True
+print(10 == 15)   # False
+print("a" != "b") # True
+
+is_raining = False
+has_umbrella = True
+can_go_out = is_raining == False or has_umbrella
+print(can_go_out)  # True</code></pre>
+
+    <h4>Что автоматически превращается в False?</h4>
+    <pre><code>bool(0)        # False
+bool(0.0)      # False
+bool("")       # False — пустая строка
+bool([])       # False — пустой список
+bool({})       # False — пустой словарь
+bool(None)     # False
+
+print(bool("Привет"))  # True
+print(bool([1,2,3]))   # True</code></pre>
+
+      <button class="nav-btn" onclick="prevModule(10)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(12)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m12" class="module-content">
+    <div class="card">
+      <h3>Модуль 12: Все операторы Python — таблица шпаргалка</h3>
+    
+    <h4>Арифметические</h4>
+    <pre><code>x = 10
+y = 3
+print(x + y)   # 13
+print(x - y)   # 7
+print(x * y)   # 30
+print(x / y)   # 3.333...
+print(x // y)  # 3  — целочисленное деление
+print(x % y)   # 1  — остаток
+print(x ** y)  # 1000 — возведение в степень</code></pre>
+
+    <h4>Операторы сравнения</h4>
+    <pre><code>print(x > y)   # True
+print(x <= 10) # True
+print(x == 10) # True
+print(x != 5)  # True</code></pre>
+
+    <h4>Логические операторы</h4>
+    <pre><code>a = True
+b = False
+print(a and b)  # False — и то, и другое
+print(a or b)   # True  — хотя бы одно
+print(not a)    # False</code></pre>
+
+    <h4>Приоритет и цепочки сравнений</h4>
+    <pre><code>age = 25
+print(18 <= age <= 30)  # True — можно писать так!
+
+print(5 < 10 > 2)       # True — цепочка работает слева направо</code></pre> 
+      <button class="nav-btn" onclick="prevModule(11)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(13)">Следующий →</button>
+    </div>
+  </div>
+<div id="m13" class="module-content">
+    <div class="card">
+      <h3>Модуль 13: Списки (list) — главная рабочая лошадка Python</h3>
+    
+    <pre><code>fruits = ["яблоко", "банан", "вишня", "киви"]
+numbers = [10, 20, 30, 40]
+
+# Доступ по индексу
+print(fruits[0])     # яблоко
+print(fruits[-1])    # киви (с конца)
+
+# Изменение
+fruits[1] = "груша"
+print(fruits)
+
+# Добавление
+fruits.append("апельсин")
+fruits.insert(0, "манго")  # на конкретную позицию
+
+# Удаление
+fruits.remove("вишня")
+popped = fruits.pop()      # удаляет и возвращает последний
+print(popped)
+
+# Длина и проверка
+print(len(fruits))
+print("манго" in fruits)   # True
+
+# Срезы списков
+print(fruits[1:4])     # ['груша', 'киви', 'апельсин']
+print(fruits[::-1])    # весь список задом наперёд</code></pre>
+      <button class="nav-btn" onclick="prevModule(12)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(14)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m14" class="module-content">
+    <div class="card">
+      <h3>Модуль 14: Кортежи (tuple) — неизменяемые списки</h3>
+    
+    <pre><code>point = (10, 20)
+colors = ("красный", "зелёный", "синий")
+
+# Доступ как у списков
+print(point[0])     # 10
+
+# НО! Нельзя менять:
+# point[0] = 50     # Ошибка!
+
+# Распаковка — магия Python
+x, y = point
+print(x, y)         # 10 20
+
+name, age, city = ("Анна", 28, "Москва")
+print(f"{name} живёт в {city}")
+
+# Кортеж из одного элемента (обязательна запятая!)
+single = (42,)
+not_tuple = (42)    # это просто число!</code></pre>
+      <button class="nav-btn" onclick="prevModule(13)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(15)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m15" class="module-content">
+    <div class="card">
+      <h3>Модуль 15: Множества (set) — только уникальные элементы</h3>
+    
+    <pre><code>unique = {1, 2, 2, 3, 3, 3, 4}
+print(unique)        # {1, 2, 3, 4}
+
+basket = {"яблоко", "банан", "яблоко", "груша"}
+print(basket)
+
+# Добавление и удаление
+basket.add("апельсин")
+basket.discard("банан")   # не ругается, если нет
+
+# Множественные операции
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(a & b)    # пересечение {3,4}
+print(a | b)    # объединение {1,2,3,4,5,6}
+print(a - b)    # разность {1,2}
+print(a ^ b)    # симметричная разность {1,2,5,6}</code></pre>
+      <button class="nav-btn" onclick="prevModule(14)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(16)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m16" class="module-content">
+    <div class="card">
+      <h3>Модуль 16: Словари (dict) — ключ → значение</h3>
+    
+    <pre><code>person = {
+    "name": "Дмитрий",
+    "age": 30,
+    "city": "Санкт-Петербург",
+    "skills": ["Python", "Django", "Docker"]
+}
+
+print(person["name"])
+print(person.get("age"))          # безопаснее
+print(person.get("phone", "нет телефона"))
+
+# Изменение и добавление
+person["age"] = 31
+person["job"] = "Программист"
+
+# Удаление
+del person["city"]
+job = person.pop("job")
+
+# Ключи и значения
+print(person.keys())
+print(person.values())
+print(person.items())   # список кортежей</code></pre>
+      <button class="nav-btn" onclick="prevModule(15)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(17)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m17" class="module-content">
+    <div class="card">
+      <h3>Модуль 17: Условные конструкции if / elif / else</h3>
+    
+    <pre><code>score = 85
+
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+else:
+    grade = "Попробуй ещё раз"
+
+print(f"Оценка: {grade}")
+
+# Тернарный оператор (короткая запись)
+status = "взрослый" if score >= 18 else "ребёнок"
+print(status)
+
+# Вложенные условия
+age = 20
+has_ticket = True
+
+if age >= 18:
+    if has_ticket:
+        print("Проходи!")
+    else:
+        print("Купи билет")
+else:
+    print("Тебе ещё рано")</code></pre>
+      <button class="nav-btn" onclick="prevModule(16)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(18)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m18" class="module-content">
+    <div class="card">
+      <h3>Модуль 18: Цикл while — пока условие истинно</h3>
+    
+    <pre><code>i = 1
+while i <= 5:
+    print(f"Итерация {i}")
+    i += 1
+else:
+    print("Цикл завершён без break")
+
+# Бесконечный цикл (осторожно!)
+# while True:
+#     answer = input("Выйти? (да/нет): ")
+#     if answer == "да":
+#         break
+
+# Имитация игры "Угадай число"
+import random
+number = random.randint(1, 10)
+guess = 0
+
+while guess != number:
+    guess = int(input("Угадай число от 1 до 10: "))
+    if guess < number:
+        print("Больше!")
+    elif guess > number:
+        print("Меньше!")
+print("Угадал!")</code></pre>
+      <button class="nav-btn" onclick="prevModule(17)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(19)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m19" class="module-content">
+    <div class="card">
+      <h3><h3>Модуль 19: Цикл for — перебор элементов</h3>
+    
+    <pre><code># По строке
+for letter in "Python":
+    print(letter)
+
+# По списку
+fruits = ["яблоко", "банан", "вишня"]
+for fruit in fruits:
+    print(f"Люблю {fruit}")
+
+# По диапазону
+for i in range(5):           # 0,1,2,3,4
+    print(i)
+
+for i in range(1, 11, 2):    # шаг 2
+    print(i)
+
+# С enumerate — номер + элемент
+for index, fruit in enumerate(fruits, start=1):
+    print(f"{index}. {fruit}")
+
+# break и continue
+for i in range(1, 10):
+    if i == 5:
+        break
+    if i % 2 == 0:
+        continue
+    print(i)  # только нечётные до 5</code></pre>
+      <button class="nav-btn" onclick="prevModule(18)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(20)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m20" class="module-content">
+    <div class="card">
+      <h3>Модуль 20: f-строки — самый красивый способ вывода</h3>
+    
+    <pre><code>name = "Виктория"
+age = 27
+balance = 15420.5
+
+# Базовое использование
+print(f"Привет, {name}! Тебе {age} лет.")
+
+# Выражения внутри {}
+print(f"Через 5 лет тебе будет {age + 5}")
+
+# Форматирование чисел
+print(f"Баланс: {balance:,.2f} ₽")        # 15,420.50 ₽
+print(f"Процент: {95.687:.1f}%")          # 95.7%
+
+# Выравнивание и заполнение
+print(f"{name:>20}")     # выравнивание вправо
+print(f"{name:^20}")     # по центру
+print(f"{name:*^20}")    # с заполнителем
+
+# Дата и время
+from datetime import datetime
+now = datetime.now()
+print(f"Сегодня: {now:%d.%m.%Y %H:%M}")
+
+# Отладка (Python 3.8+)
+x = 42
+print(f"{x=}")    # x=42 — очень удобно!</code></pre>
+      <button class="nav-btn" onclick="prevModule(19)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(21)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m21" class="module-content">
+    <div class="card">
+      <h3>Модуль 21: Функции — переиспользуемые блоки кода</h3>
+    
+    <pre><code>def greet(name="друг"):
+    """Выводит приветствие. Это докстринг — описание функции."""
+    print(f"Привет, {name}! Добро пожаловать в Python!")
+
+# Вызов
+greet("Анастасия")
+greet()  # использует значение по умолчанию
+
+def power(base, exp=2):
+    return base ** exp
+
+print(power(5))      # 25
+print(power(5, 3))   # 125
+
+# Функция может возвращать несколько значений
+def get_user_info():
+    return "Иван", 28, "Москва"
+
+name, age, city = get_user_info()
+print(f"{name} из {city}, возраст: {age}")</code></pre>
+
+    <p><strong>Лучшие практики:</strong></p>
+    <ul>
+      <li>Пиши докстринг в тройных кавычках</li>
+      <li>Одна функция — одна задача</li>
+      <li>Используй понятные имена</li>
+    </ul>
+      <button class="nav-btn" onclick="prevModule(20)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(22)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m22" class="module-content">
+    <div class="card">
+      <h3>Модуль 22: Типы аргументов — от простого к профессиональному</h3>
+    
+    <pre><code>def demo(pos1, pos2, /, positional_or_keyword, *, keyword_only, **kwargs):
+    print(pos1, pos2, positional_or_keyword, keyword_only, kwargs)
+
+# Позиционные (до /) — только по позиции
+# Именованные (после *) — только по имени
+# **kwargs — любые дополнительные именованные
+
+def create_user(name, age, *, city="Москва", admin=False):
+    return {"name": name, "age": age, "city": city, "admin": admin}
+
+user1 = create_user("Олег", 35)
+user2 = create_user("Алина", 22, city="Питер", admin=True)
+
+# *args — любое количество позиционных аргументов
+def sum_all(*numbers):
+    return sum(numbers)
+
+print(sum_all(1, 2, 3, 4, 5, 10))  # 25</code></pre>
+      <button class="nav-btn" onclick="prevModule(21)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(23)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m23" class="module-content">
+    <div class="card">
+      <h3>Модуль 23: Лямбда-функции — анонимные функции в одну строку</h3>
+    
+    <pre><code># Обычная функция
+def square(x):
+    return x * x
+
+# То же самое через lambda
+square = lambda x: x * x
+print(square(5))  # 25
+
+# Много аргументов
+add = lambda x, y=10: x + y
+print(add(5))     # 15
+
+# Классическое применение: с map, filter, sorted
+numbers = [1, 5, 2, 8, 3]
+
+doubled = list(map(lambda x: x*2, numbers))
+evens = list(filter(lambda x: x % 2 == 0, numbers))
+
+people = [("Анна", 25), ("Борис", 30), ("Вера", 20)]
+people.sort(key=lambda person: person[1])
+print(people)  # по возрасту</code></pre>
+
+    <p>Используй lambda там, где нужна короткая функция на один раз.</p>
+      <button class="nav-btn" onclick="prevModule(22)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(24)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m24" class="module-content">
+    <div class="card">
+      <h3>Модуль 24: Работа с файлами — чтение и запись</h3>
+    
+    <pre><code># Самый современный способ (Python 3.6+)
+with open("hello.txt", "w", encoding="utf-8") as f:
+    f.write("Привет, мир!\n")
+    f.write("Это вторая строка")
+
+# Чтение
+with open("hello.txt", "r", encoding="utf-8") as f:
+    content = f.read()
+    print(content)
+
+# Построчно
+with open("hello.txt") as f:
+    for line in f:
+        print(line.strip())
+
+# Добавление в конец
+with open("hello.txt", "a", encoding="utf-8") as f:
+    f.write("\nНовая строка в конце")
+
+# Работа с JSON
+import json
+data = {"name": "Катя", "skills": ["Python", "Git"]}
+with open("user.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)</code></pre>
+      <button class="nav-btn" onclick="prevModule(23)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(25)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m25" class="module-content">
+    <div class="card">
+      <h3>Модуль 25: Обработка исключений — чтобы программа не падала</h3>
+    
+    <pre><code>try:
+    number = int(input("Введи число: "))
+    result = 100 / number
+except ValueError:
+    print("Это не число!")
+except ZeroDivisionError:
+    print("На ноль делить нельзя!")
+except Exception as e:
+    print(f"Неизвестная ошибка: {e}")
+else:
+    print(f"Всё ок! Результат: {result}")
+finally:
+    print("Я выполняюсь всегда")
+
+# Поднимаем своё исключение
+age = -5
+if age < 0:
+    raise ValueError("Возраст не может быть отрицательным!")</code></pre>
+      <button class="nav-btn" onclick="prevModule(24)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(26)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m26" class="module-content">
+    <div class="card">
+      <h3>Модуль 26: Классы и объекты — основы ООП</h3>
+    
+    <pre><code>class Dog:
+    species = "Canis lupus familiaris"  # атрибут класса
+    
+    def __init__(self, name, age):
+        self.name = name     # атрибут экземпляра
+        self.age = age
+    
+    def bark(self):
+        return f"{self.name} говорит: Гав-гав!"
+    
+    def have_birthday(self):
+        self.age += 1
+        return f"{self.name} теперь {self.age} лет!"
+
+my_dog = Dog("Шарик", 3)
+print(my_dog.bark())
+print(my_dog.have_birthday())</code></pre>
+      <button class="nav-btn" onclick="prevModule(25)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(27)">Следующий →</button>
+    </div>
+  </div>
+
+<div id="m27" class="module-content">
+    <div class="card">
+      <h3>Модуль 27: Наследование — расширяем классы</h3>
+    
+    <pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+    
+    def speak(self):
+        raise NotImplementedError("Подкласс должен реализовать этот метод")
+
+class Cat(Animal):
+    def speak(self):
+        return f"{self.name} говорит: Мяу!"
+
+class PersianCat(Cat):
+    def speak(self):
+        return super().speak() + " (с персидским акцентом)"
+
+my_cat = PersianCat("Барсик")
+print(my_cat.speak())</code></pre>
+      <button class="nav-btn" onclick="prevModule(26)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(28)">Следующий →</button>
+    </div>
+  </div>
+
+
+<div id="m28" class="module-content">
+    <div class="card">
+      <h3>Модуль 28: Модули и импорт — используем чужой код</h3>
+    
+    <pre><code># Создай файл utils.py
+# def hello():
+#     return "Привет из модуля!"
+
+# В основном файле:
+import utils
+from utils import hello
+from math import pi, sqrt
+import random as rnd
+
+print(rnd.randint(1, 100))
+
+# Популярные встроенные модули:
+# datetime, os, sys, json, pathlib, requests</code></pre>
+      <button class="nav-btn" onclick="prevModule(27)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(29)">Следующий →</button>
+     </div>
+</div>
+
+<div id="m29" class="module-content">
+    <div class="card">
+      <h3>Модуль 29: List Comprehension — магия в одну строку</h3>
+    
+    <pre><code># Обычный способ
+squares = []
+for x in range(10):
+    squares.append(x**2)
+
+# То же самое через comprehension
+squares = [x**2 for x in range(10)]
+
+# С условием
+evens = [x for x in range(20) if x % 2 == 0]
+words = ["привет", "пока", "мир"]
+upper = [w.upper() for w in words if len(w) > 4]
+
+# Вложенные циклы
+matrix = [[1,2,3], [4,5,6]]
+flat = [num for row in matrix for num in row]
+
+# Даже словари!
+{name: len(name) for name in ["Анна", "Борис", "Виктор"]}</code></pre>
+      <button class="nav-btn" onclick="prevModule(28)">← Предыдущий</button>
+      <button class="nav-btn" onclick="nextModule(30)">Следующий →</button>
+
+     </div>
+</div>
+
+<div id="m30" class="module-content">
+  <div class="card">
+    <h3>Модуль 30: Поздравляю! Ты прошёл базовый курс Python 2025 🎉</h3>
+    
+    <p class="big">Ты теперь знаешь:</p>
+    <ul class="final-list">
+      <li>Основы синтаксиса и типы данных</li>
+      <li>Условия, циклы, функции</li>
+      <li>Работу со списками, словарями, файлами</li>
+      <li>ООП и современные фичи (f-строки, comprehension)</li>
+    </ul>
+    
+    <h4>Что дальше?</h4>
+    <ul>
+      <li>Изучи библиотеки: requests, pandas, FastAPI</li>
+      <li>Сделай свой проект: бот, сайт, парсер</li>
+      <li>Загрузи код на GitHub</li>
+      <li>Начни изучать тестирование (pytest)</li>
+    </ul>
+    
+    <p class="final">Ты уже не новичок. Ты — Python-разработчик!</p>
+    
+    <button class="nav-btn big-btn" onclick="prevModule(29)">← Ещё раз пройти</button>
+    <button class="nav-btn big-btn" onclick="location.reload()">Пройти курс заново</button>
+  </div>
+</div></div>
+</div>
+
+
+
+
+
+
+<div id="htmlcss" class="section">
+  <h2>HTML & CSS</h2>
+  <p>Раздел в разработке 🚧</p>
+</div>
+
+<div id="cpp" class="section">
+  <h2>C++</h2>
+  <p>Раздел в разработке 🚧</p>
+</div>
+
+<div id="ch" class="section">
+  <h2>C#</h2>
+  <p>Раздел в разработке 🚧</p>
+</div>
+
+<div id="javascript" class="section">
+  <h2>JavaScript</h2>
+  <p>Раздел в разработке 🚧</p>
+</div>
+
+<div id="php" class="section">
+  <h2>PHP</h2>
+  <p>Раздел в разработке 🚧</p>
+</div>
+
+<div id="excel" class="section">
+  <h2>EXCEL</h2>
+  <p>Раздел в разработке 🚧</p>
+</div>
+
+<div id="sql" class="section">
+  <h2>SQL</h2>
+  <p>Раздел в разработке 🚧</p>
+</div>
+
+<div id="faq" class="section">
+  <h2>FAQ</h2>
+  <div class="card">
+    <h3>❓ Как начать обучение?</h3>
+    <p>Нажмите кнопку «Начать обучение» на главной странице или выберите раздел Python.</p>
+  </div>
+  <div class="card">
+    <h3>❓ Нужно ли устанавливать программы?</h3>
+    <p>Для Python достаточно установить интерпретатор с сайта python.org, остальные разделы пока в разработке.</p>
+  </div>
+  <div class="card">
+    <h3>❓ Сохраняется ли мой прогресс?</h3>
+    <p>Да, прогресс фиксируется в шкале выполнения и обновляется при прохождении модулей.</p>
+  </div>
+  <div class="card">
+    <h3>❓ Возникли проблемы? </h3>
+    <p>Напишите возникшие проблемы на нашу почту: kusainov.iskander@gmail.com</p>
+</div>
+</div>
+
+<div id="profile" class="section">
+  <h2>Личный кабинет</h2>
+
+  <div class="card">
+    <h3>Регистрация</h3>
+    <input type="text" id="regUser" placeholder="Имя пользователя">
+    <input type="password" id="regPass" placeholder="Пароль">
+    <button onclick="register()">Зарегистрироваться</button>
+    <p id="regMessage"></p>
+  </div>
+
+  <div class="card">
+    <h3>Вход</h3>
+    <input type="text" id="loginUser" placeholder="Имя пользователя">
+    <input type="password" id="loginPass" placeholder="Пароль">
+    <button onclick="login()">Войти</button>
+    <p id="loginMessage"></p>
+  </div>
+</div>
+
+<script>
+function register() {
+  const user = document.getElementById("regUser").value.trim();
+  const pass = document.getElementById("regPass").value.trim();
+  if(user && pass) {
+    localStorage.setItem("username", user);
+    localStorage.setItem("password", pass);
+    document.getElementById("regMessage").textContent = "✅ Вы успешно зарегистрировались!";
+  } else {
+    document.getElementById("regMessage").textContent = "⚠️ Заполните все поля!";
+  }
+}
+
+function login() {
+  const user = document.getElementById("loginUser").value.trim();
+  const pass = document.getElementById("loginPass").value.trim();
+  const savedUser = localStorage.getItem("username");
+  const savedPass = localStorage.getItem("password");
+
+  if(user === savedUser && pass === savedPass) {
+    document.getElementById("loginMessage").textContent = "✅ Добро пожаловать, " + user + "!";
+  } else {
+    document.getElementById("loginMessage").textContent = "❌ Неверный логин или пароль.";
+  }
+}
+</script>
+
+
+
+
+
+<style>
+.top-icons {
+  display:flex; justify-content:center; gap:20px;
+  background:#1f1f1f; padding:10px;
+}
+.top-icons .icon {
+  font-size:1.5rem; background:none; border:none;
+  color:#38bdf8; cursor:pointer; transition:0.3s;
+}
+.top-icons .icon:hover {color:#22c55e;}
+
+.section {display:none; padding:20px;}
+.section.active {display:block;}
+</style>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+
+
+
+
+<script>
+const totalModules = 30;
+let completed = new Set();
+
+function showModule(num) {
+  document.querySelectorAll('.module-content').forEach(el => el.classList.remove('active'));
+  const mod = document.getElementById('m'+num);
+  if(mod) mod.classList.add('active');
+  completed.add(num);
+  updateProgress();
+}
+
+function nextModule(num) {
+  if(num <= totalModules) showModule(num);
+}
+
+function prevModule(num) {
+  if(num >= 1) showModule(num);
+}
+
+function updateProgress() {
+  const done = completed.size;
+  const percent = Math.round((done/totalModules)*100);
+  document.getElementById('progressBar').style.width = percent+"%";
+  document.getElementById('progressText').textContent = done+" из "+totalModules;
+}
+
+</script>
+
+</body>
+</html>
